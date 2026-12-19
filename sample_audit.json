@@ -1,0 +1,54 @@
+[
+  {
+    "batch": "batch_01.csv",
+    "received_events": 4,
+    "identical_duplicates": 0,
+    "superseded_events_in_batch": 0,
+    "new_state_keys": 4,
+    "updated_state_keys": 0,
+    "applied_delete_keys": 0,
+    "stale_or_replay_keys": 0,
+    "state_keys": 4,
+    "active_orders": 4,
+    "tombstones": 0
+  },
+  {
+    "batch": "batch_02.csv",
+    "received_events": 8,
+    "identical_duplicates": 1,
+    "superseded_events_in_batch": 1,
+    "new_state_keys": 2,
+    "updated_state_keys": 2,
+    "applied_delete_keys": 2,
+    "stale_or_replay_keys": 2,
+    "state_keys": 6,
+    "active_orders": 4,
+    "tombstones": 2
+  },
+  {
+    "batch": "batch_02.csv",
+    "received_events": 8,
+    "identical_duplicates": 1,
+    "superseded_events_in_batch": 1,
+    "new_state_keys": 0,
+    "updated_state_keys": 0,
+    "applied_delete_keys": 0,
+    "stale_or_replay_keys": 6,
+    "state_keys": 6,
+    "active_orders": 4,
+    "tombstones": 2
+  },
+  {
+    "batch": "batch_03_late.csv",
+    "received_events": 4,
+    "identical_duplicates": 0,
+    "superseded_events_in_batch": 0,
+    "new_state_keys": 1,
+    "updated_state_keys": 1,
+    "applied_delete_keys": 0,
+    "stale_or_replay_keys": 2,
+    "state_keys": 7,
+    "active_orders": 5,
+    "tombstones": 2
+  }
+]

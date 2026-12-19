@@ -1,0 +1,5 @@
+order_id,seq,op,customer_id,amount_cents
+O001,1,I,C001,12000
+O002,1,I,C002,22000
+O003,2,I,C001,5000
+O004,1,I,C003,9000

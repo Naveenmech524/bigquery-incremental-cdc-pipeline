@@ -1,0 +1,2 @@
+# Local simulation and tests: Python 3.10+ standard library only (SQLite).
+# Optional BigQuery scripts are run with the Google Cloud CLI bq or web console.

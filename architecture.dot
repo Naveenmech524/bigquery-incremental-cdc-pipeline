@@ -1,0 +1,22 @@
+digraph CDC {
+ graph [bgcolor="#F7FAFD",rankdir=TB,pad=".32",nodesep=".35",ranksep=".55",labelloc=t,label="INCREMENTAL LOAD  |  CDC STATE APPLICATION",fontsize=23,fontname="DejaVu Sans",fontcolor="#18344E",dpi=145];
+ node [shape=box,style="rounded,filled",fillcolor="#FFFFFF",color="#A1B5CA",fontname="DejaVu Sans",fontsize=13,fontcolor="#18344E",penwidth=1.5,margin=".23,.15"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#587794",fontcolor="#48627C",arrowsize=.8];
+ src [label="CDC EVENT BATCHES\nKey + sequence + I / U / D"];
+ stage [label="VALIDATE & DEDUPLICATE\nReject conflicting key / sequence\nSelect newest event per key",fillcolor="#E7F0FF",color="#487CC9"];
+ reject [label="CONFLICT\nFail batch before applying changes",fillcolor="#FDEAE8",color="#BF6155"];
+ compare [label="COMPARE TO STORED SEQUENCE\nApply only if strictly newer",fillcolor="#E7F0FF",color="#487CC9"];
+ ignore [label="STALE OR IDENTICAL REPLAY\nDo not modify current state"];
+ merge [label="UPSERT STATE\nBigQuery MERGE / local SQLite\nStore latest sequence + tombstone",fillcolor="#E7F5EC",color="#439269"];
+ active [label="ACTIVE ORDER VIEW\nExclude deleted keys",fillcolor="#E7F5EC",color="#439269"];
+ audit [label="VALIDATION + AUDIT\nLocal run metrics / SQL checks"];
+ src->stage;
+ stage->reject [label="invalid"];
+ stage->compare [label="valid"];
+ compare->ignore [label="older / equal"];
+ compare->merge [label="newer or new key"];
+ merge->active;merge->audit;
+ {rank=same;reject;compare;}
+ {rank=same;ignore;merge;}
+ {rank=same;active;audit;}
+}
